@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jennifer Leonard — Policy Strategist &amp; Institution Builder</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --ink-muted: #475569;
+      --ink-subtle: #64748b;
+      --accent: #1e3a5f;
+      --accent-soft: #eef2f6;
+      --border: #e2e8f0;
+      --maxw: 860px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 40px 24px 72px;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 28px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-muted);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .filter-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .action-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .action-btn:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    header.hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 32px;
+      margin-bottom: 28px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    .name {
+      margin: 0 0 8px;
+      font-size: 32px;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: var(--accent);
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 14px;
+      color: var(--ink-muted);
+      margin-bottom: 18px;
+    }
+
+    .meta a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .meta a:hover {
+      text-decoration: underline;
+    }
+
+    .summary {
+      margin: 0;
+      font-size: 16px;
+      color: var(--ink);
+    }
+
+    section.cv-section {
+      margin-bottom: 32px;
+    }
+
+    h2.section-title {
+      margin: 0 0 14px;
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin-bottom: 14px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .role-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 650;
+      color: var(--ink);
+    }
+
+    .org-sub {
+      font-size: 15px;
+      color: var(--accent);
+      font-weight: 550;
+      margin: 2px 0 0;
+    }
+
+    .dates-loc {
+      font-size: 13.5px;
+      color: var(--ink-subtle);
+      text-align: right;
+    }
+
+    .toggle-btn {
+      margin-top: 10px;
+      appearance: none;
+      background: none;
+      border: none;
+      padding: 0;
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .toggle-btn:hover {
+      text-decoration: underline;
+    }
+
+    .card-body {
+      margin-top: 12px;
+    }
+
+    .card-body.collapsed {
+      display: none;
+    }
+
+    ul.detail-list {
+      margin: 8px 0 0;
+      padding-left: 20px;
+    }
+
+    ul.detail-list li {
+      margin-bottom: 8px;
+      font-size: 14.5px;
+      color: var(--ink);
+    }
+
+    .lead-in {
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .engagement-item {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .engagement-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .engagement-title {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .creds-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .cred-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+    }
+
+    .cred-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-subtle);
+      margin-bottom: 6px;
+    }
+
+    .cred-value {
+      font-size: 14.5px;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--accent);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+
+    @media print {
+      body {
+        background: #fff;
+      }
+      .topbar, .toggle-btn, .toast {
+        display: none !important;
+      }
+      .card, header.hero, .cred-box {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+      .card-body.collapsed {
+        display: block !important;
+      }
+      .container {
+        padding: 0;
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <div class="filters" role="group" aria-label="Filter experience by sector">
+        <button class="filter-btn active" data-filter="all">All Experience</button>
+        <button class="filter-btn" data-filter="advisory">Advisory &amp; Policy</button>
+        <button class="filter-btn" data-filter="security">Security &amp; Government</button>
+        <button class="filter-btn" data-filter="civic">Civic &amp; Multilateral</button>
+      </div>
+      <div class="actions">
+        <button class="action-btn" id="copy-email-btn">Copy Email</button>
+        <button class="action-btn" id="print-btn">Print / Save PDF</button>
+      </div>
+    </div>
+
+    <header class="hero">
+      <h1 class="name">JENNIFER LEONARD</h1>
+      <div class="meta">
+        <span>Washington, D.C. / Valencia, Spain</span>
+        <span>&bull;</span>
+        <a href="mailto:jleonard@paceglobalstrategies.com" id="email-link">jleonard@paceglobalstrategies.com</a>
+      </div>
+      <p class="summary">
+        Entrepreneurial policy strategist, advocate, and institution builder with 20+ years of experience across government, civil society, and the private sector. Co-founded a mission-driven advisory firm, helped grow a start-up INGO into an influential policy player, and helped stand up a new federal agency. Draws on research and evidence to shape policy, laws, and funding to promote democratic governance, peace, and security. Committed to the public good and now seeking to apply the breadth of this experience to AI safety and governance.
+      </p>
+    </header>
+
+    <section class="cv-section" id="expertise">
+      <h2 class="section-title">Core Expertise &amp; Impact</h2>
+      <div class="card">
+        <ul class="detail-list">
+          <li><span class="lead-in">Policy Strategy &amp; Impact:</span> Turned research and technical expertise into actionable recommendations, policy asks, legislative proposals, and funding mechanisms, developing tools to make complex issues accessible to policymakers and clients. Shaped U.S. and international policy across dozens of countries, helped draft and advance three landmark bills, and mobilized congressional support for a breakthrough funding mechanism of up to $75M a year that laid the groundwork to pass the Global Fragility Act and its authorization of up to $1B.</li>
+          <li><span class="lead-in">Policy Judgment &amp; Alignment:</span> Navigated uncertainty, competing agendas, and substantive disagreements, aligning colleagues across functions and disciplines around shared priorities and policy positions. Reconciled strategic objectives with political, operational, legal, and institutional constraints to advance organizational priorities.</li>
+          <li><span class="lead-in">Institution-Building:</span> Built organizational structures, capacities, cadence, and cultures: co-founded and ran an advisory firm; helped grow a start-up INGO into an influential global policy voice; and helped stand up a new federal agency overseeing the U.S. nuclear security enterprise amid a presidential transition and intense congressional scrutiny.</li>
+          <li><span class="lead-in">Coalition-Building &amp; Influence:</span> Bridged disciplines, sectors, and political divides to build consensus and momentum. Mobilized new and unconventional allies across the political spectrum to shape decisions in Congress, the executive branch, and international institutions.</li>
+          <li><span class="lead-in">Rapid Response:</span> Anticipated emerging risks, trends, and policy openings; rapidly synthesized research, political intelligence, and stakeholder perspectives to inform timely decisions and interventions. Responded to diverse and unfolding crises, including in North Macedonia, Tunisia, Sri Lanka, Bangladesh, and Armenia.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="cv-section" id="experience">
+      <h2 class="section-title">Professional Experience</h2>
+
+      <article class="card role-card" data-sectors="advisory civic">
+        <div class="card-header">
+          <div>
+            <h3 class="role-title">Co-founder &amp; CEO</h3>
+            <div class="org-sub">PACE Global Strategies</div>
+          </div>
+          <div class="dates-loc">
+            <div>2018–September 2026</div>
+            <div>Remote</div>
+          </div>
+        </div>
+        <button class="toggle-btn" aria-expanded="true">Hide details</button>
+        <div class="card-body">
+          <p style="margin: 0 0 8px; font-size: 14.5px;">Built and led a woman-owned strategic advisory firm helping mission-driven organizations navigate complex political and institutional environments, strengthen their positioning, and advance policy and programmatic objectives.</p>
+          <ul class="detail-list">
+            <li><span class="lead-in">Business development and contracting:</span> Managed the full business development cycle, building the pipeline, cultivating client and partner relationships, leading proposal development, pricing, and contract negotiations, and securing competitive agreements, including framework agreements with Sida and UNICEF and a consortium role on an $800M-ceiling USAID IDIQ.</li>
+            <li><span class="lead-in">Strategic advice and rapid analysis:</span> Advised global humanitarian and development organizations on positioning within and influencing evolving UN and World Bank policy and financing frameworks; delivered political and institutional analysis, stakeholder intelligence, and actionable recommendations on tight timelines, helping clients navigate uncertainty and respond to emerging developments across political economy, anti-corruption, treaty compliance, and environmental governance.</li>
+            <li><span class="lead-in">Team leadership and execution:</span> Built a roster of 20+ senior experts, established operating systems, and led agile, globally distributed teams, aligning talent and resources with client objectives and overseeing strategy, workplans, quality assurance, and delivery across the full project cycle.</li>
+            <li><span class="lead-in">Executive surge support:</span> Served in an interim executive role for a D.C.-based national security nonprofit, managing Fellows, stewarding funder relationships, and overseeing donor reporting and grant closeouts.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="card role-card" data-sectors="advisory security civic">
+        <div class="card-header">
+          <div>
+            <h3 class="role-title">Washington Director (promoted from Deputy Director, and Advocacy Manager)</h3>
+            <div class="org-sub">International Crisis Group (ICG)</div>
+          </div>
+          <div class="dates-loc">
+            <div>2002–2017</div>
+            <div>Washington, D.C.</div>
+          </div>
+        </div>
+        <button class="toggle-btn" aria-expanded="true">Hide details</button>
+        <div class="card-body">
+          <p style="margin: 0 0 8px; font-size: 14.5px;">Helped transform an upstart INGO into an influential global voice on conflict prevention, turning field-based research into concrete policy recommendations and leading U.S. advocacy that advanced peace, security, and democratic governance.</p>
+          <ul class="detail-list">
+            <li><span class="lead-in">Executive leadership:</span> Led an agile Washington team; advised successive ICG presidents; served on the Executive Team and Senior Management Committee, balancing and integrating priorities across research programs; held acting research leadership roles; and secured nine consecutive years of U.S. government funding.</li>
+            <li><span class="lead-in">Expanded reach and influence:</span> Built ICG's Washington engagement strategy from the ground up, cultivating bipartisan relationships across Congress, mobilizing nontraditional allies, and designing and leading 1,000+ high-level meetings. Developed tailored policy tools and briefing materials to position ICG as a go-to resource. Delivered congressional testimony and helped shape hearings and CODELs through briefings, witness recommendations, and Member questions.</li>
+            <li><span class="lead-in">Bridged research and policy:</span> Shaped ICG's Washington policy agenda, identifying emerging challenges and trends and bringing research and field expertise to bear on broader policy frameworks; provided real-time analysis of U.S. political developments for global colleagues and leadership, flagging gaps, opportunities, and policy openings to inform research priorities, advocacy strategies, and timely, coordinated action.</li>
+            <li><span class="lead-in">Shaped U.S. and multilateral policy:</span> Influenced policy and diplomatic responses across dozens of conflict-affected countries. Helped draft and advance three landmark bills and establish new funding mechanisms, including a transfer authority and a crisis-response fund. Shaped U.S. engagement on the UN Security Council, a critical IMF Board vote, World Bank approaches to fragility and conflict, and EU policy in the Caucasus, Central Asia, and the Balkans.</li>
+            <li><span class="lead-in">Expanded platforms and shaped public discourse:</span> Designed and led hundreds of public events and convenings at think tanks, universities, and policy forums; partnered with communications teams to cultivate journalists, editors, and producers; pitched and placed experts, stories, and op-eds; arranged editorial board meetings; and helped develop podcasts, video, and graphics to broaden audiences and elevate ICG's profile.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="card role-card" data-sectors="security">
+        <div class="card-header">
+          <div>
+            <h3 class="role-title">Special Assistant to the Administrator (previously a Nonproliferation Graduate Fellow)</h3>
+            <div class="org-sub">U.S. National Nuclear Security Administration (NNSA) / U.S. Department of Energy</div>
+          </div>
+          <div class="dates-loc">
+            <div>1999–2002</div>
+            <div>Washington, D.C.</div>
+          </div>
+        </div>
+        <button class="toggle-btn" aria-expanded="true">Hide details</button>
+        <div class="card-body">
+          <p style="margin: 0 0 8px; font-size: 14.5px;">Recruited as Employee #2 by the founding Administrator, a four-star general, to help establish the agency responsible for the $20B U.S. nuclear security complex.</p>
+          <ul class="detail-list">
+            <li><span class="lead-in">Institution-building and executive support:</span> Worked directly with the Administrator to establish the agency's organizational structures, operating practices, and external relationships during a presidential transition and intense congressional scrutiny.</li>
+            <li><span class="lead-in">Policy and interagency coordination:</span> Advanced nuclear security, nonproliferation, and threat-reduction priorities, coordinating across the White House, Congress, federal agencies, national laboratories, and international partners.</li>
+            <li><span class="lead-in">Directed advisory committees and task forces:</span> Established and managed two high-level bipartisan advisory bodies, bringing together leading scientists, technical experts, and senior government, industry, and defense officials to address complex technology, policy, and operational challenges. Served as Staff Director of the NNSA Advisory Committee and supported the Baker–Cutler Task Force.</li>
+            <li><span class="lead-in">Advanced international cooperation:</span> Established DOE's representational office at the U.S. Embassy in Moscow, working with U.S. and Russian counterparts to advance bilateral nuclear security and nonproliferation cooperation.</li>
+          </ul>
+        </div>
+      </article>
+    </section>
+
+    <section class="cv-section" id="engagements">
+      <h2 class="section-title">Other Mission-Driven Engagement</h2>
+      <div class="card">
+        <div class="engagement-item">
+          <span class="engagement-title">Civic Leadership, Washington, D.C. | 2012–2020:</span> Led a grassroots campaign that secured $33M for a public school serving all eight D.C. wards, developing an advocacy model subsequently adopted by other school communities; engaged the D.C. Council and city officials on education, budgets, and public health; served on Roosevelt H.S. community cabinet and as treasurer of an At-Large D.C. Council campaign.
+        </div>
+        <div class="engagement-item">
+          <span class="engagement-title">MediaSmart, Strategic Communications Consultant | 2007–present:</span> Position authors and thought leaders in public and policy debate through op-eds, media, and speaking engagements.
+        </div>
+        <div class="engagement-item">
+          <span class="engagement-title">OSCE International Election Official | 1996–2018:</span> Served on election missions in Bosnia-Herzegovina, Georgia, Kosovo, and Russia, including registering refugee and displaced voters in post-war Bosnia.
+        </div>
+        <div class="engagement-item">
+          <span class="engagement-title">Harvard Law School, Program Manager | 1993–1997:</span> Managed faculty-led research and policy initiatives on conflict prevention and international security; supported faculty service on White House and Senate commissions and the board of a Fortune 50 company; oversaw publication of two edited volumes with Brookings Institution Press and MIT Press.
+        </div>
+      </div>
+    </section>
+
+    <section class="cv-section" id="credentials">
+      <h2 class="section-title">Education, Honors &amp; Languages</h2>
+      <div class="creds-grid">
+        <div class="cred-box">
+          <div class="cred-label">Education</div>
+          <p class="cred-value">Fletcher School, Tufts University (MA) &bull; Connecticut College (BA)</p>
+        </div>
+        <div class="cred-box">
+          <div class="cred-label">Professional Development</div>
+          <p class="cred-value">BlueDot Impact, AI Strategy (facilitated course); Harvard Law School Program of Instruction for Lawyers (Mediation Skills Certificate)</p>
+        </div>
+        <div class="cred-box">
+          <div class="cred-label">Honors</div>
+          <p class="cred-value">NNSA Medal of Excellence for Distinguished Service; fellowships from the EU Visitors Programme, Atlantik-Br&uuml;cke, and German Marshall Fund; Life Member, Council on Foreign Relations.</p>
+        </div>
+        <div class="cred-box">
+          <div class="cred-label">Languages &amp; Authorization</div>
+          <p class="cred-value">English (native), Spanish (B2), Russian and French (basic). U.S. citizen. Spanish residency &amp; work authorization.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast">Copied email to clipboard</div>
+
+  <script>
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const roleCards = document.querySelectorAll('.role-card');
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.getAttribute('data-filter');
+
+        roleCards.forEach((card) => {
+          const sectors = (card.getAttribute('data-sectors') || '').split(' ');
+          if (filter === 'all' || sectors.includes(filter)) {
+            card.style.display = '';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    document.querySelectorAll('.toggle-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const body = btn.nextElementSibling;
+        const expanded = btn.getAttribute('aria-expanded') === 'true';
+        btn.setAttribute('aria-expanded', String(!expanded));
+        btn.textContent = expanded ? 'Show details' : 'Hide details';
+        body.classList.toggle('collapsed', expanded);
+      });
+    });
+
+    const toast = document.getElementById('toast');
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+
+    document.getElementById('copy-email-btn').addEventListener('click', () => {
+      const email = 'jleonard@paceglobalstrategies.com';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).then(() => showToast('Copied email to clipboard'));
+      } else {
+        showToast(email);
+      }
+    });
+
+    document.getElementById('print-btn').addEventListener('click', () => {
+      window.print();
+    });
+  </script>
+</body>
+</html>
